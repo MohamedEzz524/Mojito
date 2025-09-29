@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Fugaz+One&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+@import 'tailwindcss';
+
+@layer base {
+  :root {
+    --bg-primary: #0f1621;
+    --text-primary: #e2e8f0;
+    --text-secondary: #94a3b8;
+
+    --accent-primary: #6dd3ce;
+    --accent-secondary: #c792ea;
+    --accent-hover: #a5b4fc;
+    --border: rgba(109, 211, 206, 0.15);
+
+    /* Buttons: Gradient using theme accents */
+  }
+}
+
+@utility container {
+  @apply mx-auto max-w-[1920px] px-4 md:px-8 lg:px-12 xl:px-16;
+}
+
+@theme {
+  --font-sans: 'Montserrat', sans-serif;
+  --font-fugaz: 'Fugaz One', sans-serif;
+
+  --color-bgPrimary: var(--bg-primary);
+  --color-accentPrimary: var(--accent-primary);
+  --color-accentSecondary: var(--accent-secondary);
+  --color-accentHover: var(--accent-hover);
+  --color-textPrimary: var(--text-primary);
+  --color-textSecondary: var(--text-secondary);
+}
+
+@layer components {
+  .flex-between {
+    @apply flex items-center justify-between;
+  }
+  .flex-center {
+    @apply flex items-center justify-center;
+  }
+  .text-primary {
+    @apply text-textPrimary;
+  }
+  .main-section {
+    @apply flex h-full w-full grow flex-col items-center gap-5 pt-20 pr-25 pb-5 pl-5;
+  }
+
+  .button-gradient {
+    @apply bg-linear-45 from-(--button-primary) to-(--button-secondary);
+  }
+
+  .button-hover {
+    @apply bg-linear-45 from-(--button-secondary) to-(--button-hover);
+  }
+
+  .text-body {
+    @apply text-gray-500 dark:text-gray-300;
+  }
+
+  .h1 {
+    @apply text-textPrimary text-2xl font-bold sm:text-3xl;
+  }
+  .h2 {
+    @apply text-lg font-bold sm:text-xl;
+  }
+  .h3 {
+    @apply text-sm sm:text-lg;
+  }
+  .h4 {
+    @apply text-xs sm:text-sm;
+  }
+  .trans-colors {
+    @apply transition-colors duration-300;
+  }
+}
